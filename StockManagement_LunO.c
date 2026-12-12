@@ -47,7 +47,40 @@ int main(void)
     int itemCount = 0;
     int choice;
 
-    displayMenu();
+    do
+    {
+        displayMenu();
+        choice = readIntInRange("Enter your choice: ", MENU_MIN, MENU_MAX);
+        switch (choice)
+        {
+            case 1:
+                itemCount = addItem(names, categories, quantities, prices, itemCount);
+                break;
+            case 2:
+                itemCount = deleteItem(names, categories, quantities, prices, itemCount);
+                break;
+            case 3:
+                viewAll(names, categories, quantities, prices, itemCount);
+                break;
+            case 4:
+                updateStock(names, quantities, prices, itemCount);
+                break;
+            case 5:
+                viewLowStock(names, quantities, itemCount);
+                break;
+            case 6:
+                valueSummary(names, quantities, prices, itemCount);
+                break;
+            case 7:
+                searchItem(names, categories, quantities, prices, itemCount);
+                break;
+            case 8:
+                exitProgram();
+                break;
+            default:
+                printf("Invalid choice. Please try again.\n");
+        }
+    } while (choice != MENU_MAX);
     return 0;
 }
 
@@ -109,13 +142,21 @@ void searchItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], i
 
 void clearInput(void)
 { 
-    printf("clear input not built yet\n");
+    int ch;
+    while ((ch = getchar()) != '\n' && ch != EOF);
 }
 
 int readIntInRange(const char prompt[], int min, int max)
 {
-    printf("read int in range not built yet\n");
-    return 0;
+    int value;
+    printf("%s", prompt);
+    while (scanf("%d", &value) != 1 || value < min || value > max)
+    {
+        printf("Invalid input. Please enter a number between %d and %d.\n", min, max);
+        clearInput();
+    }
+    clearInput();
+    return value;
 }
 
 double readDoubleInRange(const char prompt[], double min, double max)
