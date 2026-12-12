@@ -11,11 +11,11 @@ void displayMenu(void);
 
 int main(void)
 {
-char names[MAX_ITEMS][NAME_LENGTH];
-char categories[MAX_ITEMS][CATEGORY_LENGTH];
-int quantities[MAX_ITEMS];
-double prices[MAX_ITEMS];
-int itemCount = 0;
+    char names[MAX_ITEMS][NAME_LENGTH];
+    char categories[MAX_ITEMS][CATEGORY_LENGTH];
+    int quantities[MAX_ITEMS];
+    double prices[MAX_ITEMS];
+    int itemCount = 0;
 
     return 0;
 }
