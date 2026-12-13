@@ -161,13 +161,22 @@ int readIntInRange(const char prompt[], int min, int max)
 
 double readDoubleInRange(const char prompt[], double min, double max)
 {
-    printf("read double in range not built yet\n");
-    return 0.0;
+    double value;
+    printf("%s", prompt);
+    while (scanf("%lf", &value) != 1 || value < MIN_PRICE || value > MAX_PRICE)
+    {
+        printf("Invalid input. Please enter a number between %.2f and %.2f.\n", MIN_PRICE, MAX_PRICE);
+        clearInput();
+    }
+    clearInput();
+    return value;
 }
 
 void readText(const char prompt[], char buffer[], int maxLength)
 {
-    printf("read text not built yet\n");
+    printf("%s", prompt);
+    fgets(buffer, maxLength, stdin);
+    buffer[strcspn(buffer, "\n")] = '\0';
 }
 
 int isLowStock(int quantity)
