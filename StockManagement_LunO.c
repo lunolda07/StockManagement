@@ -163,9 +163,9 @@ double readDoubleInRange(const char prompt[], double min, double max)
 {
     double value;
     printf("%s", prompt);
-    while (scanf("%lf", &value) != 1 || value < MIN_PRICE || value > MAX_PRICE)
+    while (scanf("%lf", &value) != 1 || value < min || value > max)
     {
-        printf("Invalid input. Please enter a number between %.2f and %.2f.\n", MIN_PRICE, MAX_PRICE);
+        printf("Invalid input. Please enter a number between %.2f and %.2f.\n", min, max);
         clearInput();
     }
     clearInput();
