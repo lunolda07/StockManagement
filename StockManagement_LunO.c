@@ -1,25 +1,24 @@
-/*
- * Stock Management System
- * Author: Lun Olda
- * Date:   12/12/2026
- * Purpose: A console program for a small motorcycle and motorcycle gear shop to record stock items, update stock and identify low-stock items.
- */
-#include <stdio.h> /* printf, scanf, fgets, getchar */
-#include <string.h> /* strcmp, strcpy, strcspn */
-#include <ctype.h> /* tolower for the case-insensitive search */
+// Stock Management System
+// Author: Lun Olda
+// Date:   12/12/2026
+// Purpose: A console program for a small motorcycle and motorcycle gear shop to record stock items, update stock and identify low-stock items.
+ 
+#include <stdio.h>  // printf, scanf, fgets, getchar
+#include <string.h> // strcmp, strcpy, strcspn
+#include <ctype.h>  // tolower for the case-insensitive search
 
-#define MAX_ITEMS 20  /* most items the shop can store */
-#define NAME_LENGTH 50 /* max characters in a name, including \0 */
-#define CATEGORY_LENGTH 20 /* max characters in a category, including \0 */
-#define LOW_STOCK_LIMIT 5 /* quantity below this counts as low stock */
-#define MIN_QUANTITY 0 /* minimum quantity allowed for an item */
-#define MAX_QUANTITY 1000 /* maximum quantity allowed for an item */
-#define MIN_PRICE 0.01 /* minimum price allowed for an item */
-#define MAX_PRICE 50000.00 /* maximum price allowed for an item */
-#define MENU_MIN 1 /* minimum menu option */
-#define MENU_MAX 8 /* maximum menu option */
+#define MAX_ITEMS 20       // most items the shop can store 
+#define NAME_LENGTH 50     // max characters in a name, including \0 
+#define CATEGORY_LENGTH 20 // max characters in a category, including \0 
+#define LOW_STOCK_LIMIT 5  // quantity below this counts as low stock 
+#define MIN_QUANTITY 0     // minimum quantity allowed for an item 
+#define MAX_QUANTITY 1000  // maximum quantity allowed for an item 
+#define MIN_PRICE 0.01     // minimum price allowed for an item 
+#define MAX_PRICE 50000.00 // maximum price allowed for an item 
+#define MENU_MIN 1         // minimum menu option
+#define MENU_MAX 8         // maximum menu option
 
-/* ---------- Function prototypes ---------- */
+// ---------- Function prototypes ---------- 
 void displayMenu(void);
 int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount);
 int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount);
@@ -37,7 +36,7 @@ int isLowStock(int quantity);
 int findByName(char names[][NAME_LENGTH], int itemCount, const char searchName[]);
 void toLowercase(char str[]);
 
-/* ---------- Main program ---------- */
+// ---------- Main program ----------
 int main(void)
 {
     char names[MAX_ITEMS][NAME_LENGTH];
@@ -53,38 +52,38 @@ int main(void)
         choice = readIntInRange("Enter your choice: ", MENU_MIN, MENU_MAX);
         switch (choice)
         {
-            case 1:
-                itemCount = addItem(names, categories, quantities, prices, itemCount);
-                break;
-            case 2:
-                itemCount = deleteItem(names, categories, quantities, prices, itemCount);
-                break;
-            case 3:
-                viewAll(names, categories, quantities, prices, itemCount);
-                break;
-            case 4:
-                updateStock(names, quantities, prices, itemCount);
-                break;
-            case 5:
-                viewLowStock(names, quantities, itemCount);
-                break;
-            case 6:
-                valueSummary(names, quantities, prices, itemCount);
-                break;
-            case 7:
-                searchItem(names, categories, quantities, prices, itemCount);
-                break;
-            case 8:
-                exitProgram();
-                break;
-            default:
-                printf("Invalid choice. Please try again.\n");
+        case 1:
+            itemCount = addItem(names, categories, quantities, prices, itemCount);
+            break;
+        case 2:
+            itemCount = deleteItem(names, categories, quantities, prices, itemCount);
+            break;
+        case 3:
+            viewAll(names, categories, quantities, prices, itemCount);
+            break;
+        case 4:
+            updateStock(names, quantities, prices, itemCount);
+            break;
+        case 5:
+            viewLowStock(names, quantities, itemCount);
+            break;
+        case 6:
+            valueSummary(names, quantities, prices, itemCount);
+            break;
+        case 7:
+            searchItem(names, categories, quantities, prices, itemCount);
+            break;
+        case 8:
+            exitProgram();
+            break;
+        default:
+            printf("Invalid choice. Please try again.\n");
         }
     } while (choice != MENU_MAX);
     return 0;
 }
 
-/* ---------- Function definitions ---------- */
+// ---------- Function definitions ---------- 
 void displayMenu(void)
 {
     printf("\n===== MOTO STOCK MANAGER =====\n");
@@ -100,7 +99,19 @@ void displayMenu(void)
 
 int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
-    printf("add item not built yet\n");
+    if (itemCount >= MAX_ITEMS)
+    {
+        printf("Cannot add more items. Maximum limit reached.\n");
+        return itemCount;
+    }
+
+    readText("Enter item name: ", names[itemCount], NAME_LENGTH);
+    readText("Enter item category: ", categories[itemCount], CATEGORY_LENGTH);
+    quantities[itemCount] = readIntInRange("Enter item quantity: ", MIN_QUANTITY, MAX_QUANTITY);
+    prices[itemCount] = readDoubleInRange("Enter item price: ", MIN_PRICE, MAX_PRICE);
+
+    itemCount++;
+    printf("Item %d added successfully.\n", itemCount);
     return itemCount;
 }
 
@@ -141,9 +152,10 @@ void searchItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], i
 }
 
 void clearInput(void)
-{ 
+{
     int ch;
-    while ((ch = getchar()) != '\n' && ch != EOF);
+    while ((ch = getchar()) != '\n' && ch != EOF)
+        ;
 }
 
 int readIntInRange(const char prompt[], int min, int max)
@@ -176,7 +188,15 @@ void readText(const char prompt[], char buffer[], int maxLength)
 {
     printf("%s", prompt);
     fgets(buffer, maxLength, stdin);
-    buffer[strcspn(buffer, "\n")] = '\0';
+    int newlinePos = strcspn(buffer, "\n");
+    if (newlinePos < maxLength - 1)
+    {
+        buffer[newlinePos] = '\0';
+    }
+    else
+    {
+        clearInput();
+    }
 }
 
 int isLowStock(int quantity)
