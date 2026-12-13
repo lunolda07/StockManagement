@@ -1,6 +1,6 @@
 // Stock Management System
 // Author: Lun Olda
-// Date:   12/12/2026
+// Date:   13/12/2026
 // Purpose: A console program for a small motorcycle and motorcycle gear shop to record stock items, update stock and identify low-stock items.
  
 #include <stdio.h>  // printf, scanf, fgets, getchar
@@ -123,7 +123,18 @@ int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], in
 
 void viewAll(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
-    printf("view all not built yet\n");
+   if (itemCount == 0)
+    {
+        printf("No items in stock.\n");
+        return;
+    }
+
+    printf("\n%-5s %-20s %-15s %-10s %-10s\n", "No.", "Name", "Category", "Quantity", "Price (GBP)");
+    printf("-----------------------------------------------------------------\n");
+    for (int i = 0; i < itemCount; i++)
+    {
+        printf("%-5d %-20s %-15s %-10d %-9.2f\n", i + 1, names[i], categories[i], quantities[i], prices[i]);
+    }
 }
 
 void updateStock(char names[][NAME_LENGTH], int quantities[], double prices[], int itemCount)
