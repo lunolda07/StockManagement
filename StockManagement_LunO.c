@@ -2,23 +2,23 @@
 // Author: Lun Olda
 // Date:   13/12/2026
 // Purpose: A console program for a small motorcycle and motorcycle gear shop to record stock items, update stock and identify low-stock items.
- 
+
 #include <stdio.h>  // printf, scanf, fgets, getchar
 #include <string.h> // strcmp, strcpy, strcspn
 #include <ctype.h>  // tolower for the case-insensitive search
 
-#define MAX_ITEMS 20       // most items the shop can store 
-#define NAME_LENGTH 50     // max characters in a name, including \0 
-#define CATEGORY_LENGTH 20 // max characters in a category, including \0 
-#define LOW_STOCK_LIMIT 5  // quantity below this counts as low stock 
-#define MIN_QUANTITY 0     // minimum quantity allowed for an item 
-#define MAX_QUANTITY 1000  // maximum quantity allowed for an item 
-#define MIN_PRICE 0.01     // minimum price allowed for an item 
-#define MAX_PRICE 50000.00 // maximum price allowed for an item 
+#define MAX_ITEMS 20       // most items the shop can store
+#define NAME_LENGTH 26     // max characters in a name, including \0
+#define CATEGORY_LENGTH 20 // max characters in a category, including \0
+#define LOW_STOCK_LIMIT 5  // quantity below this counts as low stock
+#define MIN_QUANTITY 0     // minimum quantity allowed for an item
+#define MAX_QUANTITY 1000  // maximum quantity allowed for an item
+#define MIN_PRICE 0.01     // minimum price allowed for an item
+#define MAX_PRICE 50000.00 // maximum price allowed for an item
 #define MENU_MIN 1         // minimum menu option
 #define MENU_MAX 8         // maximum menu option
 
-// ---------- Function prototypes ---------- 
+// ---------- Function prototypes ----------
 void displayMenu(void);
 int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount);
 int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount);
@@ -83,7 +83,7 @@ int main(void)
     return 0;
 }
 
-// ---------- Function definitions ---------- 
+// ---------- Function definitions ----------
 void displayMenu(void)
 {
     printf("\n===== MOTO STOCK MANAGER =====\n");
@@ -123,17 +123,17 @@ int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], in
 
 void viewAll(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
-   if (itemCount == 0)
+    if (itemCount == 0)
     {
         printf("No items in stock.\n");
         return;
     }
 
-    printf("\n%-5s %-20s %-15s %-10s %-10s\n", "No.", "Name", "Category", "Quantity", "Price (GBP)");
-    printf("-----------------------------------------------------------------\n");
+    printf("\n%-5s %-27s %-15s %-10s %-13s\n", "No.", "Name", "Category", "Quantity", "Price (GBP)");
+    printf("------------------------------------------------------------------------\n");
     for (int i = 0; i < itemCount; i++)
     {
-        printf("%-5d %-20s %-15s %-10d %-9.2f\n", i + 1, names[i], categories[i], quantities[i], prices[i]);
+        printf("%-5d %-27s %-15s %-10d %-13.2f\n", i + 1, names[i], categories[i], quantities[i], prices[i]);
     }
 }
 
@@ -144,12 +144,52 @@ void updateStock(char names[][NAME_LENGTH], int quantities[], double prices[], i
 
 void viewLowStock(char names[][NAME_LENGTH], int quantities[], int itemCount)
 {
-    printf("view low stock not built yet\n");
+    if (itemCount == 0)
+    {
+        printf("No items in stock.\n");
+        return;
+    }
+    int lowStockFound = 0;
+    for (int i = 0; i < itemCount; i++)
+    {
+        if (isLowStock(quantities[i]))
+        {
+            printf("\nWarning: %s is low on stock (Quantity: %d)\n", names[i], quantities[i]);
+            lowStockFound = 1;
+        }
+    }
+    if (!lowStockFound)
+    {
+        printf("No low-stock items found.\n");
+    }
 }
 
 void valueSummary(char names[][NAME_LENGTH], int quantities[], double prices[], int itemCount)
 {
-    printf("value summary not built yet\n");
+    if (itemCount == 0)
+    {
+        printf("No items in stock.\n");
+        return;
+    }
+
+    double totalValue = 0.0;
+    int lowStockCount = 0;
+    printf("\n%-5s %-27s %-10s %-13s %-13s\n", "No.", "Name", "Quantity", "Price (GBP)", "Value (GBP)");
+    printf("-------------------------------------------------------------------------\n");
+    for (int i = 0; i < itemCount; i++)
+    {
+        double itemValue = quantities[i] * prices[i];
+        totalValue += itemValue;
+        printf("%-5d %-27s %-10d %-13.2f %-13.2f\n", i + 1, names[i], quantities[i], prices[i], itemValue);
+        if (isLowStock(quantities[i]))
+        {
+            lowStockCount++;
+        }
+    }
+    printf("-------------------------------------------------------------------------\n");
+    printf("Total value of all items in stock: %.2f GBP\n", totalValue);
+    printf("Number of stock items: %d\n", itemCount);
+    printf("Number of low-stock items: %d\n", lowStockCount);
 }
 
 void exitProgram(void)
@@ -212,7 +252,10 @@ void readText(const char prompt[], char buffer[], int maxLength)
 
 int isLowStock(int quantity)
 {
-    printf("is low stock not built yet\n");
+    if (quantity < LOW_STOCK_LIMIT)
+    {
+        return 1;
+    }
     return 0;
 }
 
