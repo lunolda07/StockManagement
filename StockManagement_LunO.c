@@ -117,7 +117,31 @@ int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int q
 
 int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
-    printf("delete item not built yet\n");
+    if (itemCount == 0)
+    {
+        printf("No items to delete.\n");
+        return itemCount;
+    }
+    viewAll(names, categories, quantities, prices, itemCount);
+    int searchNumber;
+    searchNumber = readIntInRange("Enter the number of the item to delete: ", 1, MAX_ITEMS);
+    int index = searchNumber - 1;
+    if (index < 0 || index >= itemCount)
+    {
+        printf("Item not found.\n");
+        return itemCount;
+    }
+    char deletedName[NAME_LENGTH];
+    strcpy(deletedName, names[index]);
+    for (int i = index; i < itemCount - 1; i++)
+    {
+        strcpy(names[i], names[i + 1]);
+        strcpy(categories[i], categories[i + 1]);
+        quantities[i] = quantities[i + 1];
+        prices[i] = prices[i + 1];
+    }
+    itemCount--;
+    printf("Item %s deleted successfully.\n", deletedName);
     return itemCount;
 }
 
@@ -139,7 +163,7 @@ void viewAll(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int 
 
 void updateStock(char names[][NAME_LENGTH], int quantities[], double prices[], int itemCount)
 {
-if (itemCount == 0)
+    if (itemCount == 0)
     {
         printf("No items in stock.\n");
         return;
@@ -151,16 +175,16 @@ if (itemCount == 0)
         printf("%-5d %-27s %-10d %-13.2f\n", i + 1, names[i], quantities[i], prices[i]);
     }
     int searchNumber;
-    searchNumber = readIntInRange("Enter the number of the item to update: ", 1, itemCount);
+    searchNumber = readIntInRange("Enter the number of the item to update: ", 1, MAX_ITEMS);
     int index = searchNumber - 1;
     if (index < 0 || index >= itemCount)
     {
         printf("Item not found.\n");
         return;
     }
-
-   searchNumber = readIntInRange("Update quantity or price? (1 for quantity, 2 for price): ", 1, 2);
-    if (searchNumber == 1)
+    int updateChoice;
+    updateChoice = readIntInRange("Update quantity or price? (1 for quantity, 2 for price): ", 1, 2);
+    if (updateChoice == 1)
     {
         printf("Current quantity of %s: %d\n", names[index], quantities[index]);
         int newQuantity = readIntInRange("Enter new quantity: ", MIN_QUANTITY, MAX_QUANTITY);
@@ -172,7 +196,7 @@ if (itemCount == 0)
         double newPrice = readDoubleInRange("Enter new price: ", MIN_PRICE, MAX_PRICE);
         prices[index] = newPrice;
     }
-    printf("Item %s updated successfully.\n", names[index]);
+    printf("Stock updated successfully for %s\n", names[index]);
 }
 
 void viewLowStock(char names[][NAME_LENGTH], int quantities[], int itemCount)
