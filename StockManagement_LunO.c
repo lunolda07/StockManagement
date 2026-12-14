@@ -256,7 +256,42 @@ void exitProgram(void)
 
 void searchItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
-    printf("search item not built yet\n");
+    if (itemCount == 0)
+    {
+        printf("No items in stock.\n");
+        return;
+    }
+    int searchChoice;
+    searchChoice = readIntInRange("Search by name or number? (1 for name, 2 for number): ", 1, 2);
+    int index = -1;
+    if (searchChoice == 2)
+    {
+        int searchNumber;
+        searchNumber = readIntInRange("Enter the number of the item to search for: ", 1, MAX_ITEMS);
+        if (searchNumber <= itemCount)
+        {
+            index = searchNumber - 1;
+        }
+    }
+    else
+    {
+        char searchName[NAME_LENGTH];
+        readText("Enter the name of the item to search for: ", searchName, NAME_LENGTH);
+        index = findByName(names, itemCount, searchName);
+    }
+    if (index != -1)
+    {
+        printf("\nItem found.\n");
+        printf("Item number: %d\n", index + 1);
+        printf("Name: %s\n", names[index]);
+        printf("Category: %s\n", categories[index]);
+        printf("Quantity: %d\n", quantities[index]);
+        printf("Price: %.2f GBP\n", prices[index]);
+    }
+    else
+    {
+        printf("Item not found.\n");
+    }
 }
 
 void clearInput(void)
@@ -318,11 +353,28 @@ int isLowStock(int quantity)
 
 int findByName(char names[][NAME_LENGTH], int itemCount, const char searchName[])
 {
-    printf("find by name not built yet\n");
+    char searchLower[NAME_LENGTH];
+    strcpy(searchLower, searchName);
+    toLowercase(searchLower);
+
+    for (int i = 0; i < itemCount; i++)
+    {
+        char currentLower[NAME_LENGTH];
+        strcpy(currentLower, names[i]);
+        toLowercase(currentLower);
+
+        if (strcmp(currentLower, searchLower) == 0)
+        {
+            return i;
+        }
+    }
     return -1;
 }
 
 void toLowercase(char str[])
 {
-    printf("to lowercase not built yet\n");
+    for (int i = 0; str[i] != '\0'; i++)
+    {
+        str[i] = tolower(str[i]);
+    }
 }
