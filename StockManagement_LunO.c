@@ -96,7 +96,7 @@ void displayMenu(void)
     printf("7. Search Item\n");
     printf("8. Exit\n");
 }
-
+// Function let's user add an item to the stock
 int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
     if (itemCount >= MAX_ITEMS)
@@ -105,8 +105,24 @@ int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int q
         return itemCount;
     }
 
-    readText("Enter item name: ", names[itemCount], NAME_LENGTH);
-    readText("Enter item category: ", categories[itemCount], CATEGORY_LENGTH);
+    do
+    {
+        readText("Enter item name: ", names[itemCount], NAME_LENGTH);
+        if (strlen(names[itemCount]) == 0)
+        {
+            printf("Item name cannot be empty. Please enter a valid item name.\n");
+        }
+    } while (strlen(names[itemCount]) == 0);
+
+   do
+    {
+        readText("Enter category name: ", categories[itemCount], CATEGORY_LENGTH);
+        if (strlen(categories[itemCount]) == 0)
+        {
+            printf("Category name cannot be empty. Please enter a valid category name.\n");
+        }
+    } while (strlen(categories[itemCount]) == 0);
+
     quantities[itemCount] = readIntInRange("Enter item quantity: ", MIN_QUANTITY, MAX_QUANTITY);
     prices[itemCount] = readDoubleInRange("Enter item price: ", MIN_PRICE, MAX_PRICE);
 
@@ -114,7 +130,7 @@ int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int q
     printf("Item %d added successfully.\n", itemCount);
     return itemCount;
 }
-
+// Function let's user delete an item from the stock
 int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
     if (itemCount == 0)
@@ -144,7 +160,7 @@ int deleteItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], in
     printf("Item %s deleted successfully.\n", deletedName);
     return itemCount;
 }
-
+// Function let's user view all items in the stock
 void viewAll(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
     if (itemCount == 0)
@@ -153,14 +169,14 @@ void viewAll(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int 
         return;
     }
 
-    printf("\n%-5s %-27s %-15s %-10s %-13s\n", "No.", "Name", "Category", "Quantity", "Price (GBP)");
+    printf("\n%-5s %-27s %-20s %-10s %-13s\n", "No.", "Name", "Category", "Quantity", "Price (GBP)");
     printf("------------------------------------------------------------------------\n");
     for (int i = 0; i < itemCount; i++)
     {
-        printf("%-5d %-27s %-15s %-10d %-13.2f\n", i + 1, names[i], categories[i], quantities[i], prices[i]);
+        printf("%-5d %-27s %-20s %-10d %-13.2f\n", i + 1, names[i], categories[i], quantities[i], prices[i]);
     }
 }
-
+// Function let's user update the quantity or price of an item
 void updateStock(char names[][NAME_LENGTH], int quantities[], double prices[], int itemCount)
 {
     if (itemCount == 0)
@@ -198,7 +214,7 @@ void updateStock(char names[][NAME_LENGTH], int quantities[], double prices[], i
     }
     printf("Stock updated successfully for %s\n", names[index]);
 }
-
+// Function let's user view all items that are low in stock
 void viewLowStock(char names[][NAME_LENGTH], int quantities[], int itemCount)
 {
     if (itemCount == 0)
@@ -211,7 +227,7 @@ void viewLowStock(char names[][NAME_LENGTH], int quantities[], int itemCount)
     {
         if (isLowStock(quantities[i]))
         {
-            printf("\nWarning: %s is low on stock (Quantity: %d)\n", names[i], quantities[i]);
+            printf("Warning: %s is low in stock (Quantity: %d)\n", names[i], quantities[i]);
             lowStockFound = 1;
         }
     }
@@ -220,7 +236,7 @@ void viewLowStock(char names[][NAME_LENGTH], int quantities[], int itemCount)
         printf("No low-stock items found.\n");
     }
 }
-
+// Function let's user view the total value of all items in stock, the number of stock items and the number of low-stock items
 void valueSummary(char names[][NAME_LENGTH], int quantities[], double prices[], int itemCount)
 {
     if (itemCount == 0)
@@ -248,12 +264,12 @@ void valueSummary(char names[][NAME_LENGTH], int quantities[], double prices[], 
     printf("Number of stock items: %d\n", itemCount);
     printf("Number of low-stock items: %d\n", lowStockCount);
 }
-
+// Functions let's the user exit the program
 void exitProgram(void)
 {
     printf("exiting program...\n");
 }
-
+// Function let's user search for an item by name or number
 void searchItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int quantities[], double prices[], int itemCount)
 {
     if (itemCount == 0)
@@ -293,14 +309,14 @@ void searchItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], i
         printf("Item not found.\n");
     }
 }
-
+// Function clears the input buffer to avoid issues with scanf and fgets
 void clearInput(void)
 {
     int ch;
     while ((ch = getchar()) != '\n' && ch != EOF)
         ;
 }
-
+// Function reads an integer from the user within a specified range, with input validation
 int readIntInRange(const char prompt[], int min, int max)
 {
     int value;
@@ -313,7 +329,7 @@ int readIntInRange(const char prompt[], int min, int max)
     clearInput();
     return value;
 }
-
+// Function reads a double from the user within a specified range, with input validation
 double readDoubleInRange(const char prompt[], double min, double max)
 {
     double value;
@@ -326,7 +342,7 @@ double readDoubleInRange(const char prompt[], double min, double max)
     clearInput();
     return value;
 }
-
+// Function reads a line of text from the user, ensuring it does not exceed the specified maximum length
 void readText(const char prompt[], char buffer[], int maxLength)
 {
     printf("%s", prompt);
@@ -341,7 +357,7 @@ void readText(const char prompt[], char buffer[], int maxLength)
         clearInput();
     }
 }
-
+// Function checks if the quantity of an item is below the low stock limit
 int isLowStock(int quantity)
 {
     if (quantity < LOW_STOCK_LIMIT)
@@ -350,7 +366,7 @@ int isLowStock(int quantity)
     }
     return 0;
 }
-
+// Function searches for an item by name, case-insenstitive
 int findByName(char names[][NAME_LENGTH], int itemCount, const char searchName[])
 {
     char searchLower[NAME_LENGTH];
@@ -370,7 +386,7 @@ int findByName(char names[][NAME_LENGTH], int itemCount, const char searchName[]
     }
     return -1;
 }
-
+// Function converts a string to lowercase, so that the search is case-insensitive
 void toLowercase(char str[])
 {
     for (int i = 0; str[i] != '\0'; i++)
