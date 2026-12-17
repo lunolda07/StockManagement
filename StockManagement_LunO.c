@@ -117,7 +117,7 @@ int addItem(char names[][NAME_LENGTH], char categories[][CATEGORY_LENGTH], int q
         }
     } while (strlen(names[itemCount]) == 0);
 
-   do
+    do
     {
         readText("Enter category name: ", categories[itemCount], CATEGORY_LENGTH);
         if (strlen(categories[itemCount]) == 0)
@@ -273,7 +273,7 @@ void valueSummary(char names[][NAME_LENGTH], int quantities[], double prices[], 
     printf("Number of low-stock items: %d\n", lowStockCount);
 }
 
-// Functions lets the user exit the program
+// Function lets the user exit the program
 void exitProgram(void)
 {
     printf("exiting program...\n");
@@ -382,7 +382,7 @@ int isLowStock(int quantity)
     return 0;
 }
 
-// Function searches for an item by name, case-insenstitive
+// Function searches for an item by name, case-insensitive
 int findByName(char names[][NAME_LENGTH], int itemCount, const char searchName[])
 {
     char searchLower[NAME_LENGTH];
